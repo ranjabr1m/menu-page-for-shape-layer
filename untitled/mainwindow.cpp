@@ -27,15 +27,86 @@ MainWindow::MainWindow(QWidget *parent)
 
 
 
-    // ------------------ TAB 1 ------------------
+
+    // ------------------ PAGE 1 ------------------
     layerSettingTab = new QWidget();
     QVBoxLayout *layerSettingTabLayout = new QVBoxLayout(layerSettingTab);
+
+    // Top labels row
+    QHBoxLayout *labelsLayout1 = new QHBoxLayout();
+    lblId1 = new QLabel("Id");
+    lblName1 = new QLabel("Name");
+    lblDelete1 = new QLabel("Delete");
+    lblHide1 = new QLabel("Hide");
+
+
+    labelsLayout1->addWidget(lblId1);
+    labelsLayout1->addWidget(lblName1);
+    labelsLayout1->addWidget(lblDelete1);
+    labelsLayout1->addWidget(lblHide1);
+
+
+    layerSettingTabLayout->addLayout(labelsLayout1);
+
+    QHBoxLayout *rowLayout1 = new QHBoxLayout();
+    lblOne1 = new QLabel("1:");
+    lbllayerSettingName1 = new QLabel("name of layer");
+
+    checkBox1_1 = new QCheckBox();
+    checkBox2_1 = new QCheckBox();
+
+    checkBox1_1->setStyleSheet(R"(
+                             QCheckBox::indicator {
+                             width: 12px;               /* size of the square */
+                             height: 12px;
+                             border: 2px solid white;   /* border color */
+                             background-color: rgb(255, 255, 255);  /* square background color */
+                             }
+                             QCheckBox::indicator:checked {
+                             background-color: rgb(0, 0, 0);  /* color when checked */
+                             }
+                             )");
+    checkBox2_1->setStyleSheet(R"(
+                             QCheckBox::indicator {
+                             width: 12px;               /* size of the square */
+                             height: 12px;
+                             border: 2px solid white;   /* border color */
+                             background-color: rgb(255, 255, 255);  /* square background color */
+                             }
+                             QCheckBox::indicator:checked {
+                             background-color: rgb(0, 0, 0);  /* color when checked */
+                             }
+                             )");
+
+    comboColor1 = new QComboBox();
+    comboColor1->addItems({"Color 1","Color 2","Color 3","Color 4"});
+
+    comboreserve1 = new QComboBox();
+    comboreserve1->addItems({"1","2","3","4","5","6","7","8","9","10"});
+
+
+    rowLayout1->addWidget(lblOne1);
+    rowLayout1->addWidget(lbllayerSettingName1);
+    rowLayout1->addWidget(checkBox1_1);
+    rowLayout1->addWidget(checkBox2_1);
+
+
+
+
+    layerSettingTabLayout->addLayout(rowLayout1);
+
+
+
+
+
+
+
 
     btnAddLayer = new QPushButton("Add your Layer");
     btnSave1 = new QPushButton("Save");
 
 
-    // set mimimum size for buttons (like 131*41)
+//    // set mimimum size for buttons (like 131*41)
     btnAddLayer->setMinimumSize(131,41);
     btnSave1->setMinimumSize(131,41);
 
@@ -129,7 +200,7 @@ MainWindow::MainWindow(QWidget *parent)
     rowLayout->addWidget(comboDelete);
     polyLineTabLayout->addLayout(rowLayout);
 
-    btnSave2= new QPushButton("save");
+    btnSave2= new QPushButton("Save");
     polyLineTabLayout->addStretch();
     btnSave2->setMinimumSize(131,41);
     polyLineTabLayout->addWidget(btnSave2,0,Qt::AlignRight);

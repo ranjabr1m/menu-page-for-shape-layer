@@ -28,10 +28,17 @@ private:
     QWidget *layerSettingTab;
     QPushButton *btnAddLayer;
     QPushButton *btnSave1;
+    QLabel *lblHide1, *lblOption1, *lblColor1, *lblreserve1, *lblFigure1,*lblPolylineName1;
+    QLabel *lblDelete1, *lblName1, *lblId1, *lbllayerSettingName1;
+    QLabel *lblOne1;
+    QCheckBox *checkBox2_1, *checkBox1_1;
+    QComboBox *comboColor1, *comboreserve1;
+
+
 
     // Tab 2
     QWidget *polyLineTab;
-    QLabel *lblHide, *lblOption1, *lblColor, *lblSize, *lblFigure;
+    QLabel *lblHide, *lblOption, *lblColor, *lblSize, *lblFigure;
     QLabel *lblDelete, *lblName, *lblId, *lblPolylineName;
     QLabel *lblOne;
     QCheckBox *checkBox1, *checkBox2;
